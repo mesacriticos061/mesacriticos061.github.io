@@ -1,6 +1,6 @@
 # Mesa de Críticos
 
-Herramienta de apoyo para la mesa de transporte de críticos (CES 061: Jaén, Granada, Málaga y Almería): ocupación de unidades, colas, prioridades, preavisos, relevo a Sala Sevilla e informe diario.
+Herramienta de apoyo para la Mesa de Transporte de Críticos del CES 061 de Andalucía: ocupación de las 12 unidades TSC/TSE, colas, prioridades, preavisos, relevos entre mesas e informe diario. Al entrar se elige la zona: Andalucía (mesa nocturna), Occidental (Huelva, Cádiz, Sevilla, Córdoba) u Oriental (Almería, Granada, Jaén, Málaga). Incluye para consulta el procedimiento de la Mesa de Críticos V04.
 
 **Abrir:** https://formamedicalconsulting.github.io/mesa-criticos/
 
