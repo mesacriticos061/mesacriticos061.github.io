@@ -240,7 +240,8 @@ nav .sh{display:none}
 .grip:hover{background:var(--soft);color:var(--ink)}
 .arw{display:flex;flex-direction:row;gap:4px;margin-left:auto}.arw button{min-height:30px;min-width:38px;padding:0;font-size:13px;line-height:1}.arw button[disabled]{opacity:.25}
 .q li.drag{opacity:.85;outline:3px dashed var(--acc);outline-offset:2px;background:color-mix(in srgb,var(--acc) 18%,var(--soft))}
-button.stay{border-color:#6366f1}button.stay.on{background:#6366f1;color:#fff;border-color:#6366f1}
+button.stay{border-color:#6366f1;white-space:normal;max-width:100%;text-align:left;line-height:1.2}
+.startq button:not(.pri){background:#eef2f6;color:#1d2a33;border:2px solid #c9d3dd}button.stay.on{background:#6366f1;color:#fff;border-color:#6366f1}
 .st.espera{background:#6366f1;color:#fff}
 </style>
 </head>
@@ -1117,7 +1118,7 @@ function qHtml(id){const U=S.units[id];if(!U.q.length)return '<div class="note">
   (i>1?'<button class="sm" data-top="'+j.id+'" data-u="'+id+'" aria-label="Poner el primero">1.º</button>':'')+
   '<button class="sm fin" data-fin="'+j.id+'" title="Lo quita de la ficha y lo guarda en el informe diario">Finalizado</button>'+'<button class="sm" data-ed="'+j.id+'">Editar</button><button class="sm danger" data-x="'+j.id+'" aria-label="Anular caso '+esc(j.caso)+'">Anular</button></div></li>');
  return (np?'<div><span class="pgb" style="margin-left:0">'+np+' PROGRAMADO'+(np>1?'S':'')+' EN COLA</span></div>':'')+'<div class="qh">Cola de '+id+' ('+n+') · libre al final '+dhm(e.av)+'</div><ol class="q">'+li.slice(0,3).join('')+'</ol>'+(n>3?'<details data-q="'+id+'"'+(OPENQ.has(id)?' open':'')+'><summary>Ver '+(n-3)+' más</summary><ol class="q" start="4">'+li.slice(3).join('')+'</ol></details>':'')}
-const shortH=h=>H[h].n.replace(/^H\.(U\.|R\.U\.|A\.R\.)? ?/,'').replace(/^Hospital (Universitario )?/,'').split(' (')[0];
+const shortH=h=>H[h].n.replace(/^H\.(U\.|R\.U\.|A\.R\.)? ?/,'').replace(/^Hospital (Universitario )?/,'').split(' (')[0].split(' · ')[0];
 function stayBtn(j){return '<button class="sm stay'+(j.stay?' on':'')+'" data-stay="'+j.id+'" title="Ida y vuelta: al terminar, la unidad se queda en el hospital de destino en lugar de volver a la base">🅿️ '+(j.stay?'Espera en '+esc(shortH(j.d)):'Esperar en destino')+'</button>'}
 function qFlags(j,p,uu){const f=[];
  if(j.pr==='P1'&&(p.arrO-j.c)/MIN>S.set.p1)f.push('P1 tardío: valorar UVI 061');
